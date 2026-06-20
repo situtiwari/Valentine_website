@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be Mine Valentine ❤️</title>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ea60f1, #092e58);
+    color: white;
+}
+
+.container {
+    text-align: center;
+    background: rgba(131, 91, 234, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    width: 400px;
+}
+
+h1 {
+    font-weight: 400;
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+    font-size: 16px;
+}
+
+#yesBtn {
+    background: #00c9a7;
+    color: white;
+}
+
+#noBtn {
+    background: #ff4b5c;
+    color: white;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #1f2937;
+    padding: 30px;
+    border-radius: 15px;
+    width: 300px;
+    text-align: center;
+}
+
+textarea {
+    width: 100%;
+    height: 80px;
+    border-radius: 10px;
+    padding: 8px;
+    margin-top: 10px;
+    border: none;
+}
+
+.send-btn {
+    margin-top: 10px;
+    background: #00c9a7;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will you be my boyfriend forever? 💍</h1>
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 😶</button>
+</div>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <p id="modalText"></p>
+        <textarea id="commentBox" placeholder="Tell me why..."></textarea>
+        <button class="send-btn" onclick="closeModal()">Submit</button>
+    </div>
+</div>
+
+<script>
+(function(){
+     YOUR_PUBLIC_KEY= "1Lgj4xZnBEWwPII_t";
+    emailjs.init(YOUR_PUBLIC_KEY);
+})();
+
+const questions = [
+     "Are you sure? 🥺",
+    "Really really sure? 💔",
+    "I will break you😭",
+    "Who will I annoy then, who will have bike ride? 😢",
+    "Think again... I make good tea, coffee, kitkat milkshake☕😌",
+    "Think again... I make good poha, pasta as well ☕😌",
+    "I'll give you extra Choclates 🥰",
+    "I'll give you extra kisses for Kiss day 🥰",
+    "I'll give you extra Cuddles for Hug day 🥰",
+    "Last chance... are you sure? 💕",
+    "Okay Go marry black south Girl 😤❤️",
+    "Just don't talk to me now and say YES❤️",
+    "Bola na yes bolo, yes.... yes.... yes"
+];
+
+let count = 0;
+let collectedComments = [];
+
+const modal = document.getElementById("modal");
+const modalText = document.getElementById("modalText");
+const commentBox = document.getElementById("commentBox");
+
+document.getElementById("noBtn").addEventListener("click", function(){
+    modal.style.display = "flex";
+    modalText.innerText = questions[count % questions.length];
+    count++;
+});
+
+function closeModal(){
+    const comment = commentBox.value;
+    if(comment.trim() !== ""){
+        collectedComments.push(comment);
+    }
+    commentBox.value = "";
+    modal.style.display = "none";
+}
+
+document.getElementById("yesBtn").addEventListener("click", function(){
+
+    const templateParams = {
+        to_email: "aditit1823@gmail.com",
+        message: "He said YES! 💍\n\nHis No-click comments:\n" + collectedComments.join("\n\n")
+    };
+    YOUR_SERVICE_ID = "service_z4eyitr";
+    YOUR_TEMPLATE_ID = "template_po52azr";
+
+    emailjs.send(YOUR_SERVICE_ID, YOUR_TEMPLATE_ID, templateParams)
+    .then(function(response) {
+        document.body.innerHTML = `
+            <div style="height:100vh;display:flex;justify-content:center;align-items:center;background:#141E30;color:white;font-family:Segoe UI;">
+                <div style="text-align:center;">
+                    <h2>YAYYY!!! ❤️</h2>
+                    <h3>Happy Valentines Day!!! ❤️🔥</h3>
+                    <h5>Happy Aniversary!!! ❤️🔥</h5>
+                    <p>Answer Sent Successfully to your GF,</p>
+                    <p>now beg for your life if you sent</p>
+                          <p>something wrong Baby Satwik 💌</p>
+                          </h1>
+                    <h1>❤️</h1>
+                </div>
+            </div>
+        `;
+    }, function(error) {
+        alert("Email failed. Check your EmailJS setup.");
+    });
+
+});
+</script>
+
+</body>
+</html>
